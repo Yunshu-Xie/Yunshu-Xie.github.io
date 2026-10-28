@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yunshu Xie</title>
+  <meta name="description" content="Yunshu Xie：东京大学法学部四年级，自学编程，用 AI 做日常会用到的工具。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="zh-CN" href="https://yunshu-xie.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://yunshu-xie.github.io/ja/">
+  <link rel="alternate" hreflang="en" href="https://yunshu-xie.github.io/en/">
+  <link rel="stylesheet" href="style.css">
+  <!-- 在页面渲染前应用已保存的主题，避免闪烁 -->
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <!-- ========== 顶部 ========== -->
+    <header class="top">
+      <a href="#" class="wordmark">Yunshu Xie</a>
+      <nav>
+        <a href="#projects">项目</a>
+        <a href="#now">在做</a>
+        <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang"><a href="./" aria-current="true" lang="zh">中</a><a href="ja/" lang="ja">日</a><a href="en/" lang="en">EN</a></span>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换深浅色">
+          <span class="dot"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ========== 自我介绍 ========== -->
+      <section class="intro">
+        <h1>Yunshu Xie</h1>
+        <p class="role">东京大学 法学部 · 四年级</p>
+
+        <div class="prose">
+          <p>
+            学法律之外，我自学编程，用 AI 做自己每天会用到的工具：记单词的生词本、分析日语评论情绪的看板，还有一个把照片变成 Minecraft 皮肤的小程序。
+          </p>
+          <p>
+            我的目标是<em>让 AI 与我的工作和生活紧密相连</em>。做项目的过程中，我越来越在意一件事：分清 AI 擅长什么、不擅长什么，再把它放在合适的位置上。
+          </p>
+        </div>
+
+        <ul class="tags">
+          <li>Python</li><li>计算机视觉</li><li>LLM 应用</li><li>中文 / 日本語 / English</li>
+        </ul>
+      </section>
+
+      <!-- ========== 项目 ========== -->
+      <section id="projects" class="block">
+        <h2 class="label">项目</h2>
+
+        <article class="project">
+          <figure class="project-figure">
+            <img src="assets/method-comparison.png" alt="几种降采样方法生成的皮肤效果对比" loading="lazy">
+            <figcaption>不同降采样方法生成的脸部效果对比</figcaption>
+          </figure>
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
+            <span class="kind">图像处理 · 视觉模型</span>
+          </header>
+          <p>上传一张照片，生成 128×128 的 Minecraft 皮肤，可以在浏览器里 3D 预览。</p>
+          <p>最早的版本让模型逐像素“画”皮肤，效果很差，因为语言模型没有像素级的空间精度。现在模型只负责判断五官在哪里、材质是什么颜色，像素全部由一条可测试的图像管线生成，用到了 OKLab 色彩空间、DPID 降采样和全局调色板量化。</p>
+          <p class="stack">FastAPI, numpy, Pillow, Gemini Vision, skinview3d</p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/vocab-app" target="_blank" rel="noopener">vocab-app</a></h3>
+            <span class="kind">语言学习</span>
+          </header>
+          <p>粘贴一句英文，得到翻译和 AI 挑出的 2～5 个重点词或固定搭配，可以存进本地生词本。同一个词在新句子里再次遇到时，会追加一条例句记录。</p>
+          <p class="stack">FastAPI, SQLite, Gemini 2.5 Flash-Lite</p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/emotion-analysis-dashboard" target="_blank" rel="noopener">emotion-analysis-dashboard</a></h3>
+            <span class="kind">NLP · 数据可视化</span>
+          </header>
+          <p>日语 YouTube 评论的情感分析看板，会把网络俚语和颜文字对情感的影响也纳入分析。异步并发调用 API，并用 JSON Schema 约束输出结构。</p>
+          <p class="stack">Flask, aiohttp, SQLite, DeepSeek</p>
+        </article>
+      </section>
+
+      <!-- ========== 正在做 ========== -->
+      <section id="now" class="block">
+        <h2 class="label">在做</h2>
+        <ol class="timeline">
+          <li><span class="status">已完成</span><p>学完 DeepLearning.AI 的 RAG 课程，理解检索增强生成的基本原理与流程。</p></li>
+          <li class="is-current"><span class="status">进行中</span><p>以一款游戏的资料为知识库，搭一个简单的 RAG 问答系统。生成端用 Gemini API，Embedding 用本地的 <code>bge-small-zh-v1.5</code>。</p></li>
+          <li><span class="status">之后</span><p>混合检索、重排序，以及如何评估检索和回答的质量。</p></li>
+        </ol>
+      </section>
+
+      <!-- ========== 工具 ========== -->
+      <section class="block">
+        <h2 class="label">工具</h2>
+        <dl class="skills">
+          <dt>语言与后端</dt><dd>Python, FastAPI, Flask, aiohttp, SQLite, pytest</dd>
+          <dt>AI</dt><dd>Gemini, DeepSeek, 结构化输出, RAG, Embedding</dd>
+          <dt>图像与前端</dt><dd>numpy, Pillow, HTML / CSS / JavaScript</dd>
+          <dt>语言</dt><dd>中文, 日本語, English</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>欢迎交流项目、法律与技术，或者任何有趣的想法。可以在 <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a> 上找到我。</p>
+      <p class="fine">© <span id="year"></span> Yunshu Xie</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

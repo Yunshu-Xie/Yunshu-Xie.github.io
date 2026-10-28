@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yunshu Xie</title>
+  <meta name="description" content="Yunshu Xie：東京大学法学部4年。独学でプログラミングを学び、AIで日常の道具を作っています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="zh-CN" href="https://yunshu-xie.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://yunshu-xie.github.io/ja/">
+  <link rel="alternate" hreflang="en" href="https://yunshu-xie.github.io/en/">
+  <link rel="stylesheet" href="../style.css">
+  <!-- 在页面渲染前应用已保存的主题，避免闪烁 -->
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <!-- ========== 顶部 ========== -->
+    <header class="top">
+      <a href="#" class="wordmark">Yunshu Xie</a>
+      <nav>
+        <a href="#projects">制作物</a>
+        <a href="#now">いま</a>
+        <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang"><a href="../" lang="zh">中</a><a href="../ja/" aria-current="true" lang="ja">日</a><a href="../en/" lang="en">EN</a></span>
+        <button class="theme-toggle" id="themeToggle" aria-label="ライト／ダーク切り替え">
+          <span class="dot"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ========== 自我介绍 ========== -->
+      <section class="intro">
+        <h1>Yunshu Xie</h1>
+        <p class="role">東京大学 法学部 · 4年</p>
+
+        <div class="prose">
+          <p>
+            法学を学ぶかたわら、独学でプログラミングを始めました。AI を使って、自分が毎日使う道具を作っています。英単語帳、日本語コメントの感情を分析するダッシュボード、写真を Minecraft のスキンに変える小さなアプリなどです。
+          </p>
+          <p>
+            目標は、<em>AI を自分の仕事と生活に深く結びつけること</em>です。開発を続けるうちに、AI が得意なことと苦手なことを見極め、それぞれを適切な場所に置くことを大切にするようになりました。
+          </p>
+        </div>
+
+        <ul class="tags">
+          <li>Python</li><li>コンピュータビジョン</li><li>LLM アプリ</li><li>中文 / 日本語 / English</li>
+        </ul>
+      </section>
+
+      <!-- ========== 项目 ========== -->
+      <section id="projects" class="block">
+        <h2 class="label">制作物</h2>
+
+        <article class="project">
+          <figure class="project-figure">
+            <img src="../assets/method-comparison.png" alt="ダウンサンプリング手法ごとに生成したスキンの比較" loading="lazy">
+            <figcaption>ダウンサンプリング手法ごとの顔の仕上がりの比較</figcaption>
+          </figure>
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
+            <span class="kind">画像処理 · ビジョンモデル</span>
+          </header>
+          <p>写真をアップロードすると 128×128 の Minecraft スキンを生成し、ブラウザ上で 3D プレビューできます。</p>
+          <p>最初の版ではモデルにスキンを1ピクセルずつ「描かせて」いましたが、うまくいきませんでした。言語モデルにはピクセル単位の空間精度がないからです。現在は、目鼻の位置や各素材の色といった判断だけをモデルに任せ、ピクセルはすべてテスト可能な画像処理パイプラインで生成しています。OKLab 色空間、DPID ダウンサンプリング、全身共通のパレット量子化を使っています。</p>
+          <p class="stack">FastAPI, numpy, Pillow, Gemini Vision, skinview3d</p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/vocab-app" target="_blank" rel="noopener">vocab-app</a></h3>
+            <span class="kind">語学学習</span>
+          </header>
+          <p>英文を貼り付けると、翻訳と、AI が選んだ 2〜5 個の重要語・決まった言い回しが表示され、ローカルの単語帳に保存できます。保存済みの単語に別の文で再び出会うと、その例文が記録に追加されます。</p>
+          <p class="stack">FastAPI, SQLite, Gemini 2.5 Flash-Lite</p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/emotion-analysis-dashboard" target="_blank" rel="noopener">emotion-analysis-dashboard</a></h3>
+            <span class="kind">NLP · データ可視化</span>
+          </header>
+          <p>日本語の YouTube コメントを感情分析するダッシュボードです。ネットスラングや顔文字が感情に与える影響も分析に含めています。API を非同期で並列に呼び出し、JSON Schema で出力の構造を制約しています。</p>
+          <p class="stack">Flask, aiohttp, SQLite, DeepSeek</p>
+        </article>
+      </section>
+
+      <!-- ========== 正在做 ========== -->
+      <section id="now" class="block">
+        <h2 class="label">いま</h2>
+        <ol class="timeline">
+          <li><span class="status">完了</span><p>DeepLearning.AI の RAG コースを修了し、検索拡張生成の基本的な仕組みと流れを学びました。</p></li>
+          <li class="is-current"><span class="status">進行中</span><p>あるゲームの資料をナレッジベースにして、シンプルな RAG 質問応答システムを作っています。生成には Gemini API、埋め込みにはローカルの <code>bge-small-zh-v1.5</code> を使う予定です。</p></li>
+          <li><span class="status">次に</span><p>ハイブリッド検索、リランキング、そして検索と回答の質をどう評価するか。</p></li>
+        </ol>
+      </section>
+
+      <!-- ========== 工具 ========== -->
+      <section class="block">
+        <h2 class="label">ツール</h2>
+        <dl class="skills">
+          <dt>バックエンド</dt><dd>Python, FastAPI, Flask, aiohttp, SQLite, pytest</dd>
+          <dt>AI</dt><dd>Gemini, DeepSeek, 構造化出力, RAG, 埋め込み</dd>
+          <dt>画像・Web</dt><dd>numpy, Pillow, HTML / CSS / JavaScript</dd>
+          <dt>言語</dt><dd>中国語, 日本語, 英語</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>プロジェクトのこと、法律とテクノロジーのこと、面白いアイデアなど、気軽にお声がけください。<a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a> で見つけられます。</p>
+      <p class="fine">© <span id="year"></span> Yunshu Xie</p>
+    </footer>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

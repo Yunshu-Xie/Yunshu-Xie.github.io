@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yunshu Xie</title>
+  <meta name="description" content="Yunshu Xie: fourth-year law student at the University of Tokyo who builds everyday tools with AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="zh-CN" href="https://yunshu-xie.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://yunshu-xie.github.io/ja/">
+  <link rel="alternate" hreflang="en" href="https://yunshu-xie.github.io/en/">
+  <link rel="stylesheet" href="../style.css">
+  <!-- 在页面渲染前应用已保存的主题，避免闪烁 -->
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <!-- ========== 顶部 ========== -->
+    <header class="top">
+      <a href="#" class="wordmark">Yunshu Xie</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#now">Now</a>
+        <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang"><a href="../" lang="zh">中</a><a href="../ja/" lang="ja">日</a><a href="../en/" aria-current="true" lang="en">EN</a></span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+          <span class="dot"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ========== 自我介绍 ========== -->
+      <section class="intro">
+        <h1>Yunshu Xie</h1>
+        <p class="role">Faculty of Law, The University of Tokyo · Fourth year</p>
+
+        <div class="prose">
+          <p>
+            Alongside studying law, I taught myself to code. I use AI to build tools I reach for every day: a vocabulary notebook, a dashboard that reads the sentiment of Japanese comments, and a small app that turns photos into Minecraft skins.
+          </p>
+          <p>
+            My goal is to <em>weave AI closely into my work and my life</em>. Building these projects has taught me to care about one thing in particular: knowing what AI is good at and what it isn't, and putting it in the right place.
+          </p>
+        </div>
+
+        <ul class="tags">
+          <li>Python</li><li>Computer vision</li><li>LLM apps</li><li>中文 / 日本語 / English</li>
+        </ul>
+      </section>
+
+      <!-- ========== 项目 ========== -->
+      <section id="projects" class="block">
+        <h2 class="label">Projects</h2>
+
+        <article class="project">
+          <figure class="project-figure">
+            <img src="../assets/method-comparison.png" alt="Minecraft skin faces produced by different downsampling methods" loading="lazy">
+            <figcaption>Faces produced by different downsampling methods</figcaption>
+          </figure>
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
+            <span class="kind">Image processing · Vision models</span>
+          </header>
+          <p>Upload a photo and get a 128×128 Minecraft skin, with a 3D preview in the browser.</p>
+          <p>The first version asked the model to “paint” the skin pixel by pixel, and it did badly: language models don't have pixel-level spatial precision. Now the model only decides where the facial features are and what color each material is. Every pixel comes from a testable image pipeline built on the OKLab color space, DPID downsampling and global palette quantization.</p>
+          <p class="stack">FastAPI, numpy, Pillow, Gemini Vision, skinview3d</p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/vocab-app" target="_blank" rel="noopener">vocab-app</a></h3>
+            <span class="kind">Language learning</span>
+          </header>
+          <p>Paste an English sentence to get a translation plus 2–5 key words or set phrases picked by AI, which you can save to a local notebook. When a saved word shows up again in a new sentence, that sentence is added to its usage history.</p>
+          <p class="stack">FastAPI, SQLite, Gemini 2.5 Flash-Lite</p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3><a href="https://github.com/Yunshu-Xie/emotion-analysis-dashboard" target="_blank" rel="noopener">emotion-analysis-dashboard</a></h3>
+            <span class="kind">NLP · Data visualization</span>
+          </header>
+          <p>A sentiment dashboard for Japanese YouTube comments that also accounts for how slang and kaomoji shift the emotion. It calls the API concurrently and constrains the output with a JSON Schema.</p>
+          <p class="stack">Flask, aiohttp, SQLite, DeepSeek</p>
+        </article>
+      </section>
+
+      <!-- ========== 正在做 ========== -->
+      <section id="now" class="block">
+        <h2 class="label">Now</h2>
+        <ol class="timeline">
+          <li><span class="status">Done</span><p>Finished the DeepLearning.AI RAG course and learned the core ideas and workflow of retrieval-augmented generation.</p></li>
+          <li class="is-current"><span class="status">Current</span><p>Building a simple RAG Q&amp;A system with a game's documentation as the knowledge base, using the Gemini API for generation and a local <code>bge-small-zh-v1.5</code> model for embeddings.</p></li>
+          <li><span class="status">Next</span><p>Hybrid search, reranking, and how to evaluate retrieval and answer quality.</p></li>
+        </ol>
+      </section>
+
+      <!-- ========== 工具 ========== -->
+      <section class="block">
+        <h2 class="label">Tools</h2>
+        <dl class="skills">
+          <dt>Backend</dt><dd>Python, FastAPI, Flask, aiohttp, SQLite, pytest</dd>
+          <dt>AI</dt><dd>Gemini, DeepSeek, structured output, RAG, embeddings</dd>
+          <dt>Imaging &amp; web</dt><dd>numpy, Pillow, HTML / CSS / JavaScript</dd>
+          <dt>Languages</dt><dd>Chinese, Japanese, English</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Happy to talk about projects, law and technology, or any interesting idea. You can find me on <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p class="fine">© <span id="year"></span> Yunshu Xie</p>
+    </footer>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

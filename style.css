@@ -1,0 +1,138 @@
+/* ================================================
+   设计变量：改颜色/字体只需要改这里
+   风格：排版驱动的极简单栏，靠字号、字重和留白分层，
+   不用卡片、阴影、胶囊按钮
+   ================================================ */
+:root {
+  --bg: #fbfaf7;
+  --text: #1c1b19;
+  --muted: #6f6b64;
+  --faint: #a29e96;
+  --rule: #e6e2da;
+  --accent: #9c3d1f;          /* 只用于链接下划线和少量强调 */
+  --code-bg: #f1eee8;
+  --serif: "Newsreader", "Songti SC", Georgia, serif;
+  --sans: "Inter", "Noto Sans SC", -apple-system, "PingFang SC", "Hiragino Sans", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161514; --text: #e9e6e0; --muted: #9d998f; --faint: #6c6961;
+    --rule: #2b2926; --accent: #e08a68; --code-bg: #222120;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161514; --text: #e9e6e0; --muted: #9d998f; --faint: #6c6961;
+  --rule: #2b2926; --accent: #e08a68; --code-bg: #222120;
+  color-scheme: dark;
+}
+
+/* ================ 基础 ================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 16px; line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+.prose a, .project h3 a, .foot a {
+  text-decoration: underline; text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px; text-underline-offset: 4px;
+  transition: text-decoration-color .2s;
+}
+.prose a:hover, .project h3 a:hover, .foot a:hover { text-decoration-color: var(--accent); }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+
+.page { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+/* ================ 顶部 ================ */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 32px 0; font-size: 14px; }
+.wordmark { font-family: var(--serif); font-size: 18px; font-weight: 500; }
+.top nav { display: flex; align-items: center; gap: 22px; color: var(--muted); }
+.top nav a:hover { color: var(--text); }
+.theme-toggle { background: none; border: 0; cursor: pointer; padding: 6px; display: grid; place-items: center; }
+.theme-toggle .dot {
+  width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted);
+  background: linear-gradient(90deg, var(--muted) 50%, transparent 50%);
+}
+.theme-toggle:hover .dot { border-color: var(--text); }
+
+/* ================ 自我介绍 ================ */
+.intro { padding: 96px 0 72px; }
+.intro h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(44px, 9vw, 72px); line-height: 1.05; letter-spacing: -.02em;
+}
+.role { margin-top: 14px; color: var(--muted); font-size: 15px; }
+.prose { margin-top: 40px; max-width: 34em; font-size: 17px; }
+.prose p + p { margin-top: 1em; }
+.prose em {
+  font-style: normal; font-weight: 500;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 18%, transparent) 62%);
+}
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 36px; font-size: 14px; color: var(--muted); }
+.tags li::before { content: "— "; color: var(--faint); }
+
+/* ================ 区块：左侧小标题 + 右侧内容 ================ */
+.block { display: grid; grid-template-columns: 112px 1fr; gap: 0 32px; padding: 48px 0; border-top: 1px solid var(--rule); }
+.label { font-size: 13px; font-weight: 500; color: var(--faint); letter-spacing: .04em; padding-top: 4px; }
+.block > :not(.label) { grid-column: 2; }
+
+/* ================ 项目 ================ */
+.project + .project { margin-top: 48px; }
+.project header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.project h3 { font-size: 17px; font-weight: 500; }
+.kind { font-size: 13px; color: var(--faint); }
+.project p { color: var(--muted); font-size: 15.5px; }
+.project p + p { margin-top: .7em; }
+.project .stack { font-size: 13px; color: var(--faint); margin-top: 12px; }
+.project-figure { margin-bottom: 20px; }
+.project-figure img { width: 100%; image-rendering: pixelated; border-radius: 4px; border: 1px solid var(--rule); }
+.project-figure figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+
+/* ================ 在做 ================ */
+.timeline { list-style: none; }
+.timeline li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; }
+.timeline li + li { margin-top: 18px; }
+.status { font-size: 13px; color: var(--faint); padding-top: 3px; white-space: nowrap; }
+.timeline p { color: var(--muted); font-size: 15.5px; }
+.timeline .is-current .status { color: var(--accent); }
+.timeline .is-current p { color: var(--text); }
+
+/* ================ 工具 ================ */
+.skills { display: grid; grid-template-columns: 96px 1fr; gap: 10px 16px; font-size: 15px; }
+.skills dt { color: var(--faint); font-size: 13px; padding-top: 2px; }
+.skills dd { color: var(--muted); }
+
+/* ================ 页脚 ================ */
+.foot { border-top: 1px solid var(--rule); padding: 48px 0 64px; font-size: 15px; color: var(--muted); }
+.foot .fine { margin-top: 24px; font-size: 13px; color: var(--faint); }
+
+/* ================ 手机 ================ */
+@media (max-width: 600px) {
+  .page { padding: 0 16px; }
+  .top { padding: 24px 0; }
+  .top nav { gap: 16px; }
+  .intro { padding: 56px 0 48px; }
+  .prose { font-size: 16px; }
+  .block { grid-template-columns: 1fr; padding: 40px 0; }
+  .block > :not(.label) { grid-column: 1; }
+  .label { margin-bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ================ 语言切换 & 多语言字体 ================ */
+.lang { display: flex; gap: 2px; font-size: 13px; }
+.lang a { padding: 2px 6px; border-radius: 3px; color: var(--faint); }
+.lang a:hover { color: var(--text); }
+.lang a[aria-current] { color: var(--text); background: var(--code-bg); }
+html:lang(ja) body { font-family: "Inter", "Noto Sans JP", -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+html:lang(en) body { line-height: 1.7; }
+html:lang(en) .prose { max-width: 36em; }
+@media (max-width: 600px) {
+  .top nav { gap: 12px; }
+  .top nav > a[href^="https"] { display: none; }   /* 手机上导航太挤：GitHub 链接在页脚里仍然有 */
+}
