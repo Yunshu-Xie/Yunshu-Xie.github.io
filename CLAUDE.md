@@ -12,3 +12,4 @@ Yunshu Xie 的个人主页，计划部署到 `Yunshu-Xie.github.io`。
 - 身份：Yunshu Xie（谢云舒），东京大学法学部四年级；自我介绍部分只用英文名
 - 隐私：不在网站上公开个人邮箱；git 提交用 GitHub noreply 邮箱
 - 不要编造经历或成果；不确定的内容先问用户
+- 进度与下一步：见 `HANDOFF.md`
