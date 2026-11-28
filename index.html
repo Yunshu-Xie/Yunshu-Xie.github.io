@@ -7,7 +7,7 @@
   <meta name="description" content="Yunshu Xie：东京大学法学部四年级，自学编程，用 AI 做日常会用到的工具。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
   <link rel="alternate" hreflang="zh-CN" href="https://yunshu-xie.github.io/">
   <link rel="alternate" hreflang="ja" href="https://yunshu-xie.github.io/ja/">
   <link rel="alternate" hreflang="en" href="https://yunshu-xie.github.io/en/">
@@ -39,21 +39,27 @@
     <main>
       <!-- ========== 自我介绍 ========== -->
       <section class="intro">
-        <h1>Yunshu Xie</h1>
-        <p class="role">东京大学 法学部 · 四年级</p>
+        <div class="intro-text">
+          <h1>Yunshu <span>Xie</span></h1>
+          <p class="role">东京大学 法学部 · 四年级</p>
 
-        <div class="prose">
-          <p>
-            学法律之外，我自学编程，用 AI 做自己每天会用到的工具：记单词的生词本、分析日语评论情绪的看板，还有一个把角色图变成 Minecraft 皮肤的小程序。
-          </p>
-          <p>
-            我的目标是<em>让 AI 与我的工作和生活紧密相连</em>。做项目的过程中，我越来越在意一件事：分清 AI 擅长什么、不擅长什么，再把它放在合适的位置上。
-          </p>
+          <div class="prose">
+            <p>
+              学法律之外，我自学编程，用 AI 做自己每天会用到的工具：记单词的生词本、分析日语评论情绪的看板，还有一个把角色图变成 Minecraft 皮肤的小程序。
+            </p>
+            <p>
+              我的目标是<em>让 AI 与我的工作和生活紧密相连</em>。做项目的过程中，我越来越在意一件事：分清 AI 擅长什么、不擅长什么，再把它放在合适的位置上。
+            </p>
+          </div>
+
+          <ul class="tags">
+            <li>Python</li><li>计算机视觉</li><li>LLM 应用</li><li>中文 / 日本語 / English</li>
+          </ul>
         </div>
-
-        <ul class="tags">
-          <li>Python</li><li>计算机视觉</li><li>LLM 应用</li><li>中文 / 日本語 / English</li>
-        </ul>
+        <figure class="skin-viewer" data-skin="assets/megumi-skin.png" data-lib="assets/vendor/skinview3d.bundle.js" data-model="slim">
+          <div class="skin-stage"><canvas aria-label="可以拖动旋转的 3D 皮肤预览：加藤惠"></canvas></div>
+          <figcaption>私心之作：我一直很喜欢加藤惠，也一直想要一张她的皮肤，这条管线终于帮我做出来了。按住拖动，可以转着看她走路。<span class="fine">角色版权归原权利人（原作丸户史明，角色设计深崎暮人），这里仅用于展示技术效果。</span></figcaption>
+        </figure>
       </section>
 
       <!-- ========== 项目 ========== -->
@@ -72,10 +78,7 @@
           <p>给一张角色图，生成 128×128 的 Minecraft 皮肤。</p>
           <p>这个思路借鉴自 <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK 论文</a>：先让模型画出固定机位的人物，再转换成皮肤。我把第二步换成了不需要训练的几何回投，分工是：<em>生图模型负责“画”，算法负责“几何”</em>。程序先按玩家模型的真实尺寸，从固定机位渲染一个灰色 3D 人物，同时记下渲染图上每个像素属于皮肤的哪一格；生图模型只给这个人物上色，不改形状和机位；最后按这张对应表把颜色回投成皮肤。</p>
           <p>在这之前，我试过让语言模型逐像素画、只靠图像算法从照片推导像素、让生图模型直接画摊平的皮肤，失败的原因都是让某个部件去做它不擅长的事。现在的路线实测 11 个角色、22 次调用（不重跑、不挑选），出图 12 张，全部转换成功；其余调用被模型的内容审核拒绝，这是目前最大的限制。</p>
-          <figure class="skin-viewer" data-skin="assets/megumi-skin.png" data-lib="assets/vendor/skinview3d.bundle.js" data-model="slim">
-            <div class="skin-stage"><canvas aria-label="可以拖动旋转的 3D 皮肤预览：加藤惠"></canvas></div>
-            <figcaption>私心之作：我一直很喜欢加藤惠，也一直想要一张她的皮肤，这条管线终于帮我做出来了。按住拖动，可以转着看她走路。<span class="fine">角色版权归原权利人（原作丸户史明，角色设计深崎暮人），这里仅用于展示技术效果。</span></figcaption>
-          </figure>
+          <dl class="stats"><div><dt>调用次数</dt><dd>22</dd></div><div><dt>转换成功</dt><dd>12/12</dd></div><div><dt>剪影 IoU</dt><dd>.935–.996</dd></div></dl>
           <p class="stack">Python, numpy, Pillow, Seedream 5.5（OpenRouter）</p>
         </article>
 

@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yunshu Xie</title>
   <meta name="description" content="Yunshu Xie: fourth-year law student at the University of Tokyo who builds everyday tools with AI.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="alternate" hreflang="zh-CN" href="https://yunshu-xie.github.io/">
   <link rel="alternate" hreflang="ja" href="https://yunshu-xie.github.io/ja/">
   <link rel="alternate" hreflang="en" href="https://yunshu-xie.github.io/en/">
@@ -39,21 +36,27 @@
     <main>
       <!-- ========== 自我介绍 ========== -->
       <section class="intro">
-        <h1>Yunshu Xie</h1>
-        <p class="role">Faculty of Law, The University of Tokyo · Fourth year</p>
+        <div class="intro-text">
+          <h1>Yunshu <span>Xie</span></h1>
+          <p class="role">Faculty of Law, The University of Tokyo · Fourth year</p>
 
-        <div class="prose">
-          <p>
-            Alongside studying law, I taught myself to code. I use AI to build tools I reach for every day: a vocabulary notebook, a dashboard that reads the sentiment of Japanese comments, and a small app that turns character art into Minecraft skins.
-          </p>
-          <p>
-            My goal is to <em>weave AI closely into my work and my life</em>. Building these projects has taught me to care about one thing in particular: knowing what AI is good at and what it isn't, and putting it in the right place.
-          </p>
+          <div class="prose">
+            <p>
+              Alongside studying law, I taught myself to code. I use AI to build tools I reach for every day: a vocabulary notebook, a dashboard that reads the sentiment of Japanese comments, and a small app that turns character art into Minecraft skins.
+            </p>
+            <p>
+              My goal is to <em>weave AI closely into my work and my life</em>. Building these projects has taught me to care about one thing in particular: knowing what AI is good at and what it isn't, and putting it in the right place.
+            </p>
+          </div>
+
+          <ul class="tags">
+            <li>Python</li><li>Computer vision</li><li>LLM apps</li><li>中文 / 日本語 / English</li>
+          </ul>
         </div>
-
-        <ul class="tags">
-          <li>Python</li><li>Computer vision</li><li>LLM apps</li><li>中文 / 日本語 / English</li>
-        </ul>
+        <figure class="skin-viewer" data-skin="../assets/megumi-skin.png" data-lib="../assets/vendor/skinview3d.bundle.js" data-model="slim">
+          <div class="skin-stage"><canvas aria-label="3D skin preview of Megumi Kato that you can drag to rotate"></canvas></div>
+          <figcaption>A personal one: I’ve always loved Megumi Kato and always wanted a skin of her, and this pipeline finally made one. Drag to spin her around while she walks.<span class="fine">Character © the original rights holders (original story by Fumiaki Maruto, character design by Kurehito Misaki). Shown only to demonstrate the technique.</span></figcaption>
+        </figure>
       </section>
 
       <!-- ========== 项目 ========== -->
@@ -72,10 +75,7 @@
           <p>Give it a piece of character art and it produces a 128×128 Minecraft skin.</p>
           <p>The idea follows the <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK paper</a>: have a model draw the figure from a fixed camera, then convert it into a skin. I replaced the second stage with geometric re-projection that needs no training. The split is simple: <em>the image model paints, the algorithm handles geometry</em>. The program renders a gray 3D figure at the player model’s exact proportions from a fixed camera, and records which skin cell every pixel of the render belongs to. The image model only colors that figure, without changing its shape or the camera. That lookup table then projects the colors back into a skin.</p>
           <p>Before this I tried having a language model paint pixel by pixel, deriving pixels from photos with image processing alone, and having an image model draw the unfolded skin directly. Each failed for the same reason: a component was asked to do something it is bad at. In testing the current approach (11 characters, 22 calls, no reruns, no cherry-picking), 12 images came back and all 12 converted into skins; the other calls were refused by the model’s content moderation, which is now the main limitation.</p>
-          <figure class="skin-viewer" data-skin="../assets/megumi-skin.png" data-lib="../assets/vendor/skinview3d.bundle.js" data-model="slim">
-            <div class="skin-stage"><canvas aria-label="3D skin preview of Megumi Kato that you can drag to rotate"></canvas></div>
-            <figcaption>A personal one: I’ve always loved Megumi Kato and always wanted a skin of her, and this pipeline finally made one. Drag to spin her around while she walks.<span class="fine">Character © the original rights holders (original story by Fumiaki Maruto, character design by Kurehito Misaki). Shown only to demonstrate the technique.</span></figcaption>
-          </figure>
+          <dl class="stats"><div><dt>Model calls</dt><dd>22</dd></div><div><dt>Converted</dt><dd>12/12</dd></div><div><dt>Silhouette IoU</dt><dd>.935–.996</dd></div></dl>
           <p class="stack">Python, numpy, Pillow, Seedream 5.5 (via OpenRouter)</p>
         </article>
 

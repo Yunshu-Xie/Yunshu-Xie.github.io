@@ -35,8 +35,8 @@ if (skinFig) {
           skin: skinFig.dataset.skin,
           model: skinFig.dataset.model || 'auto-detect',
         });
-        viewer.zoom = 0.8;
-        viewer.playerObject.rotation.y = -0.45;      // 默认 3/4 侧面
+        viewer.zoom = 0.9;
+        viewer.playerObject.rotation.y = -0.5;       // 默认 3/4 侧面
         viewer.controls.enableZoom = false;          // 滚轮留给页面滚动
         viewer.controls.enablePan = false;
         canvas.style.touchAction = 'pan-y';          // 手机上竖向滑动仍然滚动页面，横向拖动才旋转
