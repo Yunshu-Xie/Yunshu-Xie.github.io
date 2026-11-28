@@ -44,7 +44,7 @@
 
         <div class="prose">
           <p>
-            法学を学ぶかたわら、独学でプログラミングを始めました。AI を使って、自分が毎日使う道具を作っています。英単語帳、日本語コメントの感情を分析するダッシュボード、写真を Minecraft のスキンに変える小さなアプリなどです。
+            法学を学ぶかたわら、独学でプログラミングを始めました。AI を使って、自分が毎日使う道具を作っています。英単語帳、日本語コメントの感情を分析するダッシュボード、キャラクター画像を Minecraft のスキンに変える小さなアプリなどです。
           </p>
           <p>
             目標は、<em>AI を自分の仕事と生活に深く結びつけること</em>です。開発を続けるうちに、AI が得意なことと苦手なことを見極め、それぞれを適切な場所に置くことを大切にするようになりました。
@@ -61,17 +61,18 @@
         <h2 class="label">制作物</h2>
 
         <article class="project">
-          <figure class="project-figure">
-            <img src="../assets/method-comparison.png" alt="ダウンサンプリング手法ごとに生成したスキンの比較" loading="lazy">
-            <figcaption>ダウンサンプリング手法ごとの顔の仕上がりの比較</figcaption>
+          <figure class="project-figure is-diagram">
+            <a href="../assets/skin-pipeline-ja.png" target="_blank" rel="noopener"><img src="../assets/skin-pipeline-ja.png" alt="処理の流れ：灰色の 3D テンプレート、画像生成モデルによる着色、アルゴリズムによるスキンへの逆投影、別の角度からの確認" loading="lazy"></a>
+            <figcaption>流れ：固定カメラの灰色テンプレート → 画像生成モデルが着色 → アルゴリズムでスキンに逆投影 → モデルが描いていない角度から確認。クリックで拡大</figcaption>
           </figure>
           <header>
             <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
-            <span class="kind">画像処理 · ビジョンモデル</span>
+            <span class="kind">画像生成モデル · 3D ジオメトリ</span>
           </header>
-          <p>写真をアップロードすると 128×128 の Minecraft スキンを生成し、ブラウザ上で 3D プレビューできます。</p>
-          <p>最初の版ではモデルにスキンを1ピクセルずつ「描かせて」いましたが、うまくいきませんでした。言語モデルにはピクセル単位の空間精度がないからです。現在は、目鼻の位置や各素材の色といった判断だけをモデルに任せ、ピクセルはすべてテスト可能な画像処理パイプラインで生成しています。OKLab 色空間、DPID ダウンサンプリング、全身共通のパレット量子化を使っています。</p>
-          <p class="stack">FastAPI, numpy, Pillow, Gemini Vision, skinview3d</p>
+          <p>キャラクター画像から 128×128 の Minecraft スキンを生成します。</p>
+          <p>役割分担は、<em>画像生成モデルが「描く」、アルゴリズムが「幾何」を担う</em>というものです。まずプレイヤーモデルの実寸どおりに、固定カメラで灰色の 3D 人物をレンダリングし、画像の各ピクセルがスキンのどのマスに当たるかを記録しておきます。画像生成モデルには形とカメラを変えずにこの人物を着色してもらうだけで、最後にこの対応表を使って色をスキンに逆投影します。</p>
+          <p>それまでに、言語モデルに1ピクセルずつ描かせる方法、画像処理だけで写真からピクセルを求める方法、画像生成モデルに展開図を直接描かせる方法を試しましたが、どれも、ある部品に苦手なことをさせたのが失敗の原因でした。今の方法では、11 キャラクター・22 回の呼び出し（再実行・選別なし）で 12 枚の画像が得られ、すべてスキンに変換できました。残りの呼び出しはモデルのコンテンツ審査で拒否されており、これが現在いちばん大きな制約です。</p>
+          <p class="stack">Python, numpy, Pillow, Seedream 5.5（OpenRouter）</p>
         </article>
 
         <article class="project">

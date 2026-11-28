@@ -44,7 +44,7 @@
 
         <div class="prose">
           <p>
-            学法律之外，我自学编程，用 AI 做自己每天会用到的工具：记单词的生词本、分析日语评论情绪的看板，还有一个把照片变成 Minecraft 皮肤的小程序。
+            学法律之外，我自学编程，用 AI 做自己每天会用到的工具：记单词的生词本、分析日语评论情绪的看板，还有一个把角色图变成 Minecraft 皮肤的小程序。
           </p>
           <p>
             我的目标是<em>让 AI 与我的工作和生活紧密相连</em>。做项目的过程中，我越来越在意一件事：分清 AI 擅长什么、不擅长什么，再把它放在合适的位置上。
@@ -61,17 +61,18 @@
         <h2 class="label">项目</h2>
 
         <article class="project">
-          <figure class="project-figure">
-            <img src="assets/method-comparison.png" alt="几种降采样方法生成的皮肤效果对比" loading="lazy">
-            <figcaption>不同降采样方法生成的脸部效果对比</figcaption>
+          <figure class="project-figure is-diagram">
+            <a href="assets/skin-pipeline-zh.png" target="_blank" rel="noopener"><img src="assets/skin-pipeline-zh.png" alt="流程图：灰色 3D 模板，生图模型上色，算法回投成皮肤，再从其他角度渲染检查" loading="lazy"></a>
+            <figcaption>流程：固定机位的灰色模板 → 生图模型上色 → 算法回投成皮肤 → 从模型没画过的角度检查。点击看大图</figcaption>
           </figure>
           <header>
             <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
-            <span class="kind">图像处理 · 视觉模型</span>
+            <span class="kind">生图模型 · 3D 几何</span>
           </header>
-          <p>上传一张照片，生成 128×128 的 Minecraft 皮肤，可以在浏览器里 3D 预览。</p>
-          <p>最早的版本让模型逐像素“画”皮肤，效果很差，因为语言模型没有像素级的空间精度。现在模型只负责判断五官在哪里、材质是什么颜色，像素全部由一条可测试的图像管线生成，用到了 OKLab 色彩空间、DPID 降采样和全局调色板量化。</p>
-          <p class="stack">FastAPI, numpy, Pillow, Gemini Vision, skinview3d</p>
+          <p>给一张角色图，生成 128×128 的 Minecraft 皮肤。</p>
+          <p>分工是：<em>生图模型负责“画”，算法负责“几何”</em>。程序先按玩家模型的真实尺寸，从固定机位渲染一个灰色 3D 人物，同时记下渲染图上每个像素属于皮肤的哪一格；生图模型只给这个人物上色，不改形状和机位；最后按这张对应表把颜色回投成皮肤。</p>
+          <p>在这之前，我试过让语言模型逐像素画、只靠图像算法从照片推导像素、让生图模型直接画摊平的皮肤，失败的原因都是让某个部件去做它不擅长的事。现在的路线实测 11 个角色、22 次调用（不重跑、不挑选），出图 12 张，全部转换成功；其余调用被模型的内容审核拒绝，这是目前最大的限制。</p>
+          <p class="stack">Python, numpy, Pillow, Seedream 5.5（OpenRouter）</p>
         </article>
 
         <article class="project">
