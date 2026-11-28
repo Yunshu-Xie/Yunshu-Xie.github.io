@@ -38,15 +38,12 @@
       <section class="intro">
         <div class="intro-text">
           <h1>Yunshu <span>Xie</span></h1>
-          <p class="role">Faculty of Law, The University of Tokyo · Fourth year</p>
+          <p class="role">Faculty of Law, The University of Tokyo, fourth year</p>
 
           <div class="prose">
-            <p>
-              Alongside studying law, I taught myself to code. I use AI to build tools I reach for every day: a vocabulary notebook, a dashboard that reads the sentiment of Japanese comments, and a small app that turns character art into Minecraft skins.
-            </p>
-            <p>
-              My goal is to <em>weave AI closely into my work and my life</em>. Building these projects has taught me to care about one thing in particular: knowing what AI is good at and what it isn't, and putting it in the right place.
-            </p>
+            <p>Law is my field; programming I taught myself.</p>
+            <p>What I build is partly for my own use and partly to grow my skills: a notebook for learning vocabulary, a dashboard that reads the sentiment of Japanese comments, and a small app that turns character art into Minecraft skins.</p>
+            <p>I want AI to be more than a tool sitting in a chat box, and to take root in everyday work and life. The more projects I take on, the clearer it becomes that what matters is not letting AI do everything, but knowing what it is good at and where it falls short, and putting it where it belongs.</p>
           </div>
 
           <ul class="tags">
@@ -55,7 +52,7 @@
         </div>
         <figure class="skin-viewer" data-skin="../assets/megumi-skin.png" data-lib="../assets/vendor/skinview3d.bundle.js" data-model="slim">
           <div class="skin-stage"><canvas aria-label="3D skin preview of Megumi Kato that you can drag to rotate"></canvas></div>
-          <figcaption>A personal one: I’ve always loved Megumi Kato and always wanted a skin of her, and this pipeline finally made one. Drag to spin her around while she walks.<span class="fine">Character © the original rights holders (original story by Fumiaki Maruto, character design by Kurehito Misaki). Shown only to demonstrate the technique.</span></figcaption>
+          <figcaption>Pure indulgence: Megumi Kato is a character I have loved for a long time, and a skin of her had been on my wish list just as long, so I finally made one myself. Drag to admire her from every side, in all her 128x glory.<span class="fine">Character © the original rights holders (original story by Fumiaki Maruto, character design by Kurehito Misaki). Shown only to demonstrate the technique.</span></figcaption>
         </figure>
       </section>
 
@@ -66,15 +63,15 @@
         <article class="project">
           <figure class="project-figure is-diagram">
             <a href="../assets/skin-pipeline-en.png" target="_blank" rel="noopener"><img src="../assets/skin-pipeline-en.png" alt="Pipeline: the Megumi Kato reference illustration, a gray 3D template, colored by an image model, projected back into a skin by an algorithm, then re-rendered from other angles" loading="lazy"></a>
-            <figcaption>Example: Megumi Kato, with the reference illustration on the far left. Pipeline: gray template from a fixed camera → image model colors it → algorithm projects it back into a skin → checked from angles the model never drew. Click to enlarge<span class="fine">Reference illustration and character © the original rights holders (original story by Fumiaki Maruto, character design by Kurehito Misaki). Shown only to demonstrate the technique.</span></figcaption>
+            <figcaption>The reference illustration is on the far left. From there come the gray template from a fixed camera, the coloring by the image model, the algorithm projecting it back into a skin, and finally a check from an angle the model never drew. Click to enlarge.<span class="fine">Reference illustration and character © the original rights holders (original story by Fumiaki Maruto, character design by Kurehito Misaki). Shown only to demonstrate the technique.</span></figcaption>
           </figure>
           <header>
             <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
-            <span class="kind">Image models · 3D geometry</span>
+            <span class="kind">Image models and 3D geometry</span>
           </header>
-          <p>Give it a piece of character art and it produces a 128×128 Minecraft skin.</p>
-          <p>The idea follows the <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK paper</a>: have a model draw the figure from a fixed camera, then convert it into a skin. I replaced the second stage with geometric re-projection that needs no training. The split is simple: <em>the image model paints, the algorithm handles geometry</em>. The program renders a gray 3D figure at the player model’s exact proportions from a fixed camera, and records which skin cell every pixel of the render belongs to. The image model only colors that figure, without changing its shape or the camera. That lookup table then projects the colors back into a skin.</p>
-          <p>Before this I tried having a language model paint pixel by pixel, deriving pixels from photos with image processing alone, and having an image model draw the unfolded skin directly. Each failed for the same reason: a component was asked to do something it is bad at. In testing the current approach (11 characters, 22 calls, no reruns, no cherry-picking), 12 images came back and all 12 converted into skins; the other calls were refused by the model’s content moderation, which is now the main limitation.</p>
+          <p>I wanted, very badly, to bring the characters I love into Minecraft.</p>
+          <p>The idea comes from the <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK paper</a>: have a model draw the figure from a fixed, tilted camera, then turn that drawing into a skin. I replaced the second stage with geometric re-projection that needs no training, so the image model only has to paint and the geometry is left to a fixed algorithm. The program first renders a gray figure at the player model’s exact proportions while recording which skin cell every pixel of the image belongs to; the model only adds color, after which the colors are mapped back into the skin one cell at a time by following that lookup table.</p>
+          <p>Before getting here I tried having a language model paint pixel by pixel, deriving pixels from photos with image processing alone, and having an image model draw the unfolded skin directly, and every attempt ended the same way, with some stage being asked to do what it is not good at. The current approach has held up through repeated testing and converted every image it received, so apart from non-technical factors such as content moderation, I would count it as my best work so far.</p>
           <dl class="stats"><div><dt>Silhouette IoU</dt><dd>.935–.996</dd></div></dl>
           <p class="stack">Python, numpy, Pillow, Seedream 5.5 (via OpenRouter)</p>
         </article>
@@ -84,7 +81,7 @@
             <h3><a href="https://github.com/Yunshu-Xie/vocab-app" target="_blank" rel="noopener">vocab-app</a></h3>
             <span class="kind">Language learning</span>
           </header>
-          <p>Paste an English sentence to get a translation plus 2–5 key words or set phrases picked by AI, which you can save to a local notebook. When a saved word shows up again in a new sentence, that sentence is added to its usage history.</p>
+          <p>Paste in an English sentence and you get a translation along with two to five key words or set phrases picked out by AI, all of which can go into a local vocabulary notebook. When the same word turns up again in a new sentence, another example sentence is added to its entry.</p>
           <p class="stack">FastAPI, SQLite, Gemini 2.5 Flash-Lite</p>
         </article>
 
@@ -93,7 +90,7 @@
             <h3><a href="https://github.com/Yunshu-Xie/emotion-analysis-dashboard" target="_blank" rel="noopener">emotion-analysis-dashboard</a></h3>
             <span class="kind">NLP · Data visualization</span>
           </header>
-          <p>A sentiment dashboard for Japanese YouTube comments that also accounts for how slang and kaomoji shift the emotion. It calls the API concurrently and constrains the output with a JSON Schema.</p>
+          <p>A dashboard for analyzing the sentiment of Japanese YouTube comments. Internet slang and kaomoji often decide the mood of a sentence, so they are part of the analysis too. API calls run asynchronously and concurrently, and the output structure is constrained by JSON Schema.</p>
           <p class="stack">Flask, aiohttp, SQLite, DeepSeek</p>
         </article>
       </section>
@@ -102,9 +99,10 @@
       <section id="now" class="block">
         <h2 class="label">Now</h2>
         <ol class="timeline">
-          <li><span class="status">Done</span><p>Finished the DeepLearning.AI RAG course and learned the core ideas and workflow of retrieval-augmented generation.</p></li>
-          <li class="is-current"><span class="status">Current</span><p>Building a simple RAG Q&amp;A system with a game's documentation as the knowledge base, using the Gemini API for generation and a local <code>bge-small-zh-v1.5</code> model for embeddings.</p></li>
-          <li><span class="status">Next</span><p>Hybrid search, reranking, and how to evaluate retrieval and answer quality.</p></li>
+          <li><span class="status">Done</span><p>Finished DeepLearning.AI’s RAG course and came away understanding how retrieval-augmented generation works from end to end.</p></li>
+          <li class="is-current"><span class="status">In progress</span><p>Building a simple RAG question-answering system on material about a game, with the Gemini API for generation and a local <code>bge-small-zh-v1.5</code> for embeddings.</p></li>
+          <li class="is-current"><span class="status">In progress</span><p>Designing a trading algorithm and running it on a paper-trading account for a while.</p></li>
+          <li class="is-tbc"><span class="status"></span><p>To be continued</p></li>
         </ol>
       </section>
 
@@ -121,8 +119,8 @@
     </main>
 
     <footer class="foot">
-      <p>Happy to talk about projects, law and technology, or any interesting idea. You can find me on <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a>.</p>
-      <p class="fine">© <span id="year"></span> Yunshu Xie</p>
+      <p>Interesting ideas and good fun of any kind are always welcome.</p>
+      <p class="fine">© <span id="year"></span> Yunshu Xie　<a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a></p>
     </footer>
   </div>
 
