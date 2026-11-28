@@ -41,15 +41,12 @@
       <section class="intro">
         <div class="intro-text">
           <h1>Yunshu <span>Xie</span></h1>
-          <p class="role">东京大学 法学部 · 四年级</p>
+          <p class="role">东京大学法学部 四年级</p>
 
           <div class="prose">
-            <p>
-              学法律之外，我自学编程，用 AI 做自己每天会用到的工具：记单词的生词本、分析日语评论情绪的看板，还有一个把角色图变成 Minecraft 皮肤的小程序。
-            </p>
-            <p>
-              我的目标是<em>让 AI 与我的工作和生活紧密相连</em>。做项目的过程中，我越来越在意一件事：分清 AI 擅长什么、不擅长什么，再把它放在合适的位置上。
-            </p>
+            <p>法学本业，编程自学。</p>
+            <p>做过的东西为了自用，亦为了积累自己的能力：一本记单词的生词本，一块分析日语评论情绪的看板，还有一个把角色图变成 Minecraft 皮肤的小程序。</p>
+            <p>我希望 AI 不止是聊天框里的工具，而能真正长进日常的工作与生活里。项目做得多了，越发觉得要紧的不是让 AI 包揽一切，而是知其所长、避其所短，把它放在该放的位置上。</p>
           </div>
 
           <ul class="tags">
@@ -58,7 +55,7 @@
         </div>
         <figure class="skin-viewer" data-skin="assets/megumi-skin.png" data-lib="assets/vendor/skinview3d.bundle.js" data-model="slim">
           <div class="skin-stage"><canvas aria-label="可以拖动旋转的 3D 皮肤预览：加藤惠"></canvas></div>
-          <figcaption>私心之作：我一直很喜欢加藤惠，也一直想要一张她的皮肤，这条管线终于帮我做出来了。按住拖动，可以转着看她走路。<span class="fine">角色版权归原权利人（原作丸户史明，角色设计深崎暮人），这里仅用于展示技术效果。</span></figcaption>
+          <figcaption>私心使然：加藤惠是我喜欢了很久的角色，一张她的皮肤也惦记了很久，如今总算亲手做了出来。按住拖动，便可一睹她在128x下的盛世容颜。<span class="fine">角色版权归原权利人（原作丸户史明，角色设计深崎暮人），这里仅用于展示技术效果。</span></figcaption>
         </figure>
       </section>
 
@@ -69,15 +66,15 @@
         <article class="project">
           <figure class="project-figure is-diagram">
             <a href="assets/skin-pipeline-zh.png" target="_blank" rel="noopener"><img src="assets/skin-pipeline-zh.png" alt="流程图：加藤惠的参考插画，灰色 3D 模板，生图模型上色，算法回投成皮肤，再从其他角度渲染检查" loading="lazy"></a>
-            <figcaption>示例角色：加藤惠，最左边是参考插画。流程：固定机位的灰色模板 → 生图模型上色 → 算法回投成皮肤 → 从模型没画过的角度检查。点击看大图<span class="fine">参考插画与角色版权归原权利人（原作丸户史明，角色设计深崎暮人），这里仅用于展示技术效果。</span></figcaption>
+            <figcaption>最左是参考插画。依次为固定机位的灰色模板、生图模型上色、算法回投成皮肤，最后换一个模型没画过的角度检验。点击可看大图。<span class="fine">参考插画与角色版权归原权利人（原作丸户史明，角色设计深崎暮人），这里仅用于展示技术效果。</span></figcaption>
           </figure>
           <header>
             <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
-            <span class="kind">生图模型 · 3D 几何</span>
+            <span class="kind">生图模型与 3D 几何</span>
           </header>
-          <p>给一张角色图，生成 128×128 的 Minecraft 皮肤。</p>
-          <p>这个思路借鉴自 <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK 论文</a>：先让模型画出固定机位的人物，再转换成皮肤。我把第二步换成了不需要训练的几何回投，分工是：<em>生图模型负责“画”，算法负责“几何”</em>。程序先按玩家模型的真实尺寸，从固定机位渲染一个灰色 3D 人物，同时记下渲染图上每个像素属于皮肤的哪一格；生图模型只给这个人物上色，不改形状和机位；最后按这张对应表把颜色回投成皮肤。</p>
-          <p>在这之前，我试过让语言模型逐像素画、只靠图像算法从照片推导像素、让生图模型直接画摊平的皮肤，失败的原因都是让某个部件去做它不擅长的事。现在的路线实测 11 个角色、22 次调用（不重跑、不挑选），出图 12 张，全部转换成功；其余调用被模型的内容审核拒绝，这是目前最大的限制。</p>
+          <p>我太想把我喜欢的角色做到minecraft里了。</p>
+          <p>思路借自 <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK 论文</a>：先让模型按固定倾斜机位画出人物，再把画转成皮肤。我把后一步换成了不需训练的几何回投，生图模型只管“画”，几何可以交给固定算法。程序先按玩家模型的实际尺寸渲染一个灰色人偶，同时记下画面上每个像素对应皮肤的哪一格；模型只负责上色，而后照着这张对照表，把颜色一格格映射回皮肤。</p>
+          <p>走到这一步之前，我试过让语言模型逐像素作画，试过只凭图像算法从照片里推出像素，也试过让生图模型直接画摊平的皮肤，结局如出一辙——都是让某个环节去做它本不擅长的事。如今这条路反复史册，悉数转换成功，除内容审核等非技术因素外，堪为一时之作。</p>
           <dl class="stats"><div><dt>调用次数</dt><dd>22</dd></div><div><dt>转换成功</dt><dd>12/12</dd></div><div><dt>剪影 IoU</dt><dd>.935–.996</dd></div></dl>
           <p class="stack">Python, numpy, Pillow, Seedream 5.5（OpenRouter）</p>
         </article>
@@ -87,7 +84,7 @@
             <h3><a href="https://github.com/Yunshu-Xie/vocab-app" target="_blank" rel="noopener">vocab-app</a></h3>
             <span class="kind">语言学习</span>
           </header>
-          <p>粘贴一句英文，得到翻译和 AI 挑出的 2～5 个重点词或固定搭配，可以存进本地生词本。同一个词在新句子里再次遇到时，会追加一条例句记录。</p>
+          <p>粘贴一句英文，便能得到译文，以及 AI 从中挑出的二到五个重点词或固定搭配，可一并收进本地生词本。同一个词若在新句子里再次遇到，会补记一条例句。</p>
           <p class="stack">FastAPI, SQLite, Gemini 2.5 Flash-Lite</p>
         </article>
 
@@ -96,7 +93,7 @@
             <h3><a href="https://github.com/Yunshu-Xie/emotion-analysis-dashboard" target="_blank" rel="noopener">emotion-analysis-dashboard</a></h3>
             <span class="kind">NLP · 数据可视化</span>
           </header>
-          <p>日语 YouTube 评论的情感分析看板，会把网络俚语和颜文字对情感的影响也纳入分析。异步并发调用 API，并用 JSON Schema 约束输出结构。</p>
+          <p>日语 YouTube 评论的情感分析看板。网络俚语和颜文字往往左右一句话的情绪，所以也一并纳入分析。API 异步并发调用，输出结构由 JSON Schema 约束。</p>
           <p class="stack">Flask, aiohttp, SQLite, DeepSeek</p>
         </article>
       </section>
@@ -105,9 +102,10 @@
       <section id="now" class="block">
         <h2 class="label">在做</h2>
         <ol class="timeline">
-          <li><span class="status">已完成</span><p>学完 DeepLearning.AI 的 RAG 课程，理解检索增强生成的基本原理与流程。</p></li>
+          <li><span class="status">已完成</span><p>学完 DeepLearning.AI 的 RAG 课程，弄清了检索增强生成的原理与流程。</p></li>
           <li class="is-current"><span class="status">进行中</span><p>以一款游戏的资料为知识库，搭一个简单的 RAG 问答系统。生成端用 Gemini API，Embedding 用本地的 <code>bge-small-zh-v1.5</code>。</p></li>
-          <li><span class="status">之后</span><p>混合检索、重排序，以及如何评估检索和回答的质量。</p></li>
+          <li class="is-current"><span class="status">进行中</span><p>设计一个金融算法并在模拟盘中运行一段时间</p></li>
+          <li class="is-tbc"><span class="status"></span><p>To be continued</p></li>
         </ol>
       </section>
 
@@ -124,8 +122,8 @@
     </main>
 
     <footer class="foot">
-      <p>欢迎交流项目、法律与技术，或者任何有趣的想法。可以在 <a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a> 上找到我。</p>
-      <p class="fine">© <span id="year"></span> Yunshu Xie</p>
+      <p>欢迎交流任何有意思的点子和乐子</p>
+      <p class="fine">© <span id="year"></span> Yunshu Xie　<a href="https://github.com/Yunshu-Xie" target="_blank" rel="noopener">GitHub</a></p>
     </footer>
   </div>
 

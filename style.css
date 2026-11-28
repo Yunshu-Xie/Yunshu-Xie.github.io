@@ -139,6 +139,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85em;
 .timeline .is-current .status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--sakura); vertical-align: 1px; animation: blink 1.6s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .timeline .is-current p { color: var(--text); }
+.timeline .is-tbc { border-bottom: 0; }
+.timeline .is-tbc p { color: var(--dim); font-style: italic; }
 
 /* ================ 工具 ================ */
 .skills { display: grid; grid-template-columns: 120px 1fr; gap: 12px 20px; font-size: 15.5px; max-width: 46em; }
