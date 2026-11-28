@@ -60,7 +60,7 @@
       </section>
 
       <!-- ========== 项目 ========== -->
-      <section id="projects" class="block">
+      <section id="projects" class="block projects-grid">
         <h2 class="label">项目</h2>
 
         <article class="project">
@@ -72,10 +72,10 @@
             <h3><a href="https://github.com/Yunshu-Xie/mc-skin-generator" target="_blank" rel="noopener">mc-skin-generator</a></h3>
             <span class="kind">生图模型与 3D 几何</span>
           </header>
-          <p>我太想把我喜欢的角色做到minecraft里了。</p>
+          <p>我太想把我喜欢的角色做到 Minecraft 里了。</p>
           <p>思路借自 <a href="https://arxiv.org/abs/2603.03964" target="_blank" rel="noopener">BLOCK 论文</a>：先让模型按固定倾斜机位画出人物，再把画转成皮肤。我把后一步换成了不需训练的几何回投，生图模型只管“画”，几何可以交给固定算法。程序先按玩家模型的实际尺寸渲染一个灰色人偶，同时记下画面上每个像素对应皮肤的哪一格；模型只负责上色，而后照着这张对照表，把颜色一格格映射回皮肤。</p>
-          <p>走到这一步之前，我试过让语言模型逐像素作画，试过只凭图像算法从照片里推出像素，也试过让生图模型直接画摊平的皮肤，结局如出一辙——都是让某个环节去做它本不擅长的事。如今这条路反复史册，悉数转换成功，除内容审核等非技术因素外，堪为一时之作。</p>
-          <dl class="stats"><div><dt>调用次数</dt><dd>22</dd></div><div><dt>转换成功</dt><dd>12/12</dd></div><div><dt>剪影 IoU</dt><dd>.935–.996</dd></div></dl>
+          <p>走到这一步之前，我试过让语言模型逐像素作画，试过只凭图像算法从照片里推出像素，也试过让生图模型直接画摊平的皮肤，结局如出一辙——都是让某个环节去做它本不擅长的事。如今这条路反复实测，悉数转换成功，除内容审核等非技术因素外，堪为一时之作。</p>
+          <dl class="stats"><div><dt>剪影 IoU</dt><dd>.935–.996</dd></div></dl>
           <p class="stack">Python, numpy, Pillow, Seedream 5.5（OpenRouter）</p>
         </article>
 
@@ -113,10 +113,10 @@
       <section class="block">
         <h2 class="label">工具</h2>
         <dl class="skills">
-          <dt>语言与后端</dt><dd>Python, FastAPI, Flask, aiohttp, SQLite, pytest</dd>
-          <dt>AI</dt><dd>Gemini, DeepSeek, 结构化输出, RAG, Embedding</dd>
-          <dt>图像与前端</dt><dd>numpy, Pillow, HTML / CSS / JavaScript</dd>
-          <dt>语言</dt><dd>中文, 日本語, English</dd>
+          <div><dt>语言与后端</dt><dd>Python, FastAPI, Flask, aiohttp, SQLite, pytest</dd></div>
+          <div><dt>AI</dt><dd>Gemini, DeepSeek, 结构化输出, RAG, Embedding</dd></div>
+          <div><dt>图像与前端</dt><dd>numpy, Pillow, HTML / CSS / JavaScript</dd></div>
+          <div><dt>语言</dt><dd>中文, 日本語, English</dd></div>
         </dl>
       </section>
     </main>
