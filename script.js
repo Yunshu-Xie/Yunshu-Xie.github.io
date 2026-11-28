@@ -35,7 +35,7 @@ if (skinFig) {
           skin: skinFig.dataset.skin,
           model: skinFig.dataset.model || 'auto-detect',
         });
-        viewer.zoom = 0.85;
+        viewer.zoom = 0.8;
         viewer.playerObject.rotation.y = -0.45;      // 默认 3/4 侧面
         viewer.controls.enableZoom = false;          // 滚轮留给页面滚动
         viewer.controls.enablePan = false;

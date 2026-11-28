@@ -95,13 +95,17 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85em;
 .project-figure figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
 
 /* ================ 3D 皮肤预览 ================ */
-.skin-viewer { margin: 24px 0 4px; }
-.skin-stage { height: 320px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.skin-viewer { display: grid; grid-template-columns: 1fr 240px; gap: 0 28px; align-items: center; margin: 28px 0 4px; }
+.skin-viewer figcaption { grid-column: 1; grid-row: 1; font-size: 14px; color: var(--muted); }
+.skin-viewer figcaption .fine { display: block; font-size: 12px; color: var(--faint); margin-top: 10px; }
+.skin-stage { grid-column: 2; grid-row: 1; height: 300px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
 .skin-stage canvas { display: block; cursor: grab; }
 .skin-stage canvas:active { cursor: grabbing; }
-.skin-viewer figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
-.skin-viewer figcaption .fine { display: block; font-size: 12px; color: var(--faint); margin-top: 4px; }
-@media (max-width: 600px) { .skin-stage { height: 280px; } }
+@media (max-width: 600px) {
+  .skin-viewer { grid-template-columns: 1fr; }
+  .skin-stage { grid-row: 1; grid-column: 1; height: 280px; }
+  .skin-viewer figcaption { grid-row: 2; margin-top: 12px; }
+}
 
 /* ================ 在做 ================ */
 .timeline { list-style: none; }
